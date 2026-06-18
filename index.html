@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pawsome Life - Il Libretto Sanitario Kawaii per i tuoi Animali 🐾</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        kawaii: {
+                            blue: '#4fc3f7',
+                            purple: '#9c27b0',
+                            fuchsia: '#e91e63',
+                            pink: '#ff80ab',
+                            peach: '#ff8a80',
+                            mint: '#b9f6ca',
+                            yellow: '#ffe082',
+                            bgDark: '#0e081d',
+                            cardDark: '#160d2b'
+                        }
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    },
+                    fontFamily: {
+                        sans: ['Nunito', 'Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <!-- FontAwesome per Icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Animazioni personalizzate per l'atmosfera Kawaii */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+        @keyframes bounce-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            40% { transform: scale(1.05); }
+            60% { transform: scale(1.15); }
+        }
+        .animate-kawaii-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s ease-in-out infinite;
+        }
+        .animate-heartbeat {
+            animation: heartbeat 2s infinite;
+        }
+        /* Scrollbar personalizzata e simpatica */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #120b24;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff80ab;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e91e63;
+        }
+        /* Effetti glassmorphism kawaii */
+        .kawaii-glass {
+            background: rgba(235, 238, 255, 0.92); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .dark .kawaii-glass {
+            background: rgba(22, 13, 43, 0.92);
+        }
+        /* Transizioni generali */
+        * {
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-[#9c2a6d] via-[#611041] to-[#2c001e] dark:from-kawaii-bgDark dark:to-slate-950 text-slate-800 dark:text-slate-100 min-h-screen font-sans flex flex-col pb-24 md:pb-6">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-indigo-200/50 dark:border-purple-950 kawaii-glass transition-all shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="changeView('dashboard')">
+                <span class="text-3xl animate-kawaii-float inline-block">🐾</span>
+                <span class="text-2xl font-bold bg-gradient-to-r from-blue-700 via-purple-800 to-pink-700 dark:from-blue-400 dark:via-purple-500 dark:to-pink-500 bg-clip-text text-transparent" style="font-family: 'Fredoka', sans-serif;">
+                    Pawsome Life
+                </span>
+            </div>
+
+            <!-- Global Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-md mx-8 relative">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-pink-600">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="global-search-input" oninput="handleGlobalSearch()" placeholder="Cerca animale, farmaco, visita..." 
+                       class="w-full pl-10 pr-4 py-2 bg-indigo-50/90 dark:bg-slate-900 border-2 border-indigo-200 dark:border-purple-900 focus:border-pink-500 focus:outline-none rounded-full text-sm text-slate-800 dark:text-slate-100">
+                <!-- Dropdown Risultati Ricerca -->
+                <div id="search-results-dropdown" class="absolute left-0 right-0 top-12 bg-indigo-50 dark:bg-slate-900 border border-indigo-200 dark:border-purple-950 rounded-2xl shadow-xl hidden z-50 p-2 max-h-80 overflow-y-auto">
+                    <!-- Dinamicamente popolato -->
+                </div>
+            </div>
+
+            <!-- Control Buttons (Theme, Notify) -->
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleDarkMode()" class="p-2.5 rounded-full hover:bg-indigo-100/80 dark:hover:bg-purple-900 text-slate-700 dark:text-purple-300" title="Modalità Chiara/Scura">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+                <button onclick="triggerLocalNotifyDemo()" class="p-2.5 rounded-full hover:bg-indigo-100/80 dark:hover:bg-purple-900 text-slate-700 dark:text-purple-300 relative" title="Simula Notifiche">
+                    <i class="fa-solid fa-bell text-lg"></i>
+                    <span class="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-ping"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex-1 w-full flex flex-col md:flex-row gap-6">
+        
+        <!-- SIDEBAR NAVIGATION (Desktop Only) -->
+        <aside class="hidden md:block md:w-64 flex-shrink-0">
+            <div class="sticky top-24 bg-indigo-50/95 dark:bg-kawaii-cardDark/80 p-4 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm space-y-2">
+                <nav class="space-y-1">
+                    <button onclick="changeView('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-pink-700 dark:text-purple-300 bg-indigo-100/80 dark:bg-purple-950/50">
+                        <span class="text-xl">🏠</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button onclick="changeView('pets')" id="nav-pets" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-indigo-100/50 dark:hover:bg-purple-950/30">
+                        <span class="text-xl">🐶</span>
+                        <span>I Miei Animali</span>
+                    </button>
+                    <button onclick="changeView('calendar')" id="nav-calendar" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-indigo-100/50 dark:hover:bg-purple-950/30">
+                        <span class="text-xl">📅</span>
+                        <span>Calendario</span>
+                    </button>
+                    <button onclick="changeView('settings')" id="nav-settings" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-indigo-100/50 dark:hover:bg-purple-950/30">
+                        <span class="text-xl">⚙️</span>
+                        <span>Impostazioni</span>
+                    </button>
+                </nav>
+
+                <hr class="border-indigo-200/90 dark:border-purple-950 my-4">
+
+                <!-- Fast Pet Switcher -->
+                <div>
+                    <p class="text-xs font-bold text-slate-500 uppercase tracking-wider px-4 mb-2">Accesso Rapido</p>
+                    <div id="sidebar-pet-list" class="space-y-1">
+                        <!-- Popolato dinamicamente -->
+                    </div>
+                </div>
+
+                <!-- Footer Accogliente -->
+                <div class="pt-4 text-center">
+                    <span class="text-xs text-slate-500 dark:text-purple-400 font-bold">Fatto con ❤️ per i nostri amici</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN SPA CONTENT AREA -->
+        <main class="flex-1 min-w-0">
+
+            <!-- ================= VIEW: DASHBOARD ================= -->
+            <section id="view-dashboard" class="space-y-6">
+                <!-- Welcome Banner -->
+                <div class="bg-gradient-to-r from-blue-600 via-purple-700 to-pink-600 text-white p-5 sm:p-8 rounded-3xl relative overflow-hidden shadow-lg animate-bounce-subtle">
+                    <div class="absolute right-0 bottom-0 opacity-10 text-[10rem] select-none translate-y-10 translate-x-5 pointer-events-none">🐱</div>
+                    <div class="relative z-10 max-w-lg">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold mb-2" style="font-family: 'Fredoka', sans-serif;">Ciao, Pet Parent! 🐾</h1>
+                        <p class="text-xs sm:text-sm opacity-90">Tutti i tuoi piccoli amici sono felici e al sicuro. Ecco il quadro completo delle scadenze e della loro salute per oggi.</p>
+                    </div>
+                </div>
+
+                <!-- Stats Cards Grid -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-3 sm:p-4 rounded-2xl border border-indigo-200/90 dark:border-purple-950 flex items-center space-x-3 shadow-sm">
+                        <div class="text-2xl sm:text-3xl bg-indigo-100 dark:bg-purple-950 p-2 rounded-xl">🐾</div>
+                        <div>
+                            <p class="text-[10px] sm:text-xs text-slate-500">Registrati</p>
+                            <p id="stat-pet-count" class="text-lg sm:text-xl font-black text-blue-700 dark:text-blue-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-3 sm:p-4 rounded-2xl border border-indigo-200/90 dark:border-purple-950 flex items-center space-x-3 shadow-sm">
+                        <div class="text-2xl sm:text-3xl bg-indigo-100 dark:bg-purple-950 p-2 rounded-xl">⏰</div>
+                        <div>
+                            <p class="text-[10px] sm:text-xs text-slate-500">Oggi</p>
+                            <p id="stat-today-events" class="text-lg sm:text-xl font-black text-pink-700 dark:text-pink-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-3 sm:p-4 rounded-2xl border border-indigo-200/90 dark:border-purple-950 flex items-center space-x-3 shadow-sm">
+                        <div class="text-2xl sm:text-3xl bg-indigo-100 dark:bg-purple-950 p-2 rounded-xl">📅</div>
+                        <div>
+                            <p class="text-[10px] sm:text-xs text-slate-500">Settimana</p>
+                            <p id="stat-week-events" class="text-lg sm:text-xl font-black text-purple-700 dark:text-purple-400">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-3 sm:p-4 rounded-2xl border border-indigo-200/90 dark:border-purple-950 flex items-center space-x-3 shadow-sm">
+                        <div class="text-2xl sm:text-3xl bg-indigo-100 dark:bg-purple-950 p-2 rounded-xl">⚠️</div>
+                        <div>
+                            <p class="text-[10px] sm:text-xs text-slate-500">Scaduti</p>
+                            <p id="stat-overdue-events" class="text-lg sm:text-xl font-black text-red-600 dark:text-red-500">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid Layout for Widgets -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Left: Deadlines & Live Notifications -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Upcoming Deadlines & Past Events Widget -->
+                        <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-4 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm">
+                            <div class="flex items-center justify-between mb-4 gap-2">
+                                <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                                    <span>🗓️</span> Appuntamenti & Scadenze
+                                </h2>
+                                <button onclick="openAddEventModal()" class="text-xs font-bold text-pink-700 dark:text-pink-400 hover:underline whitespace-nowrap px-2.5 py-1.5 bg-indigo-100 dark:bg-purple-950/40 rounded-xl transition-all">+ Nuovo</button>
+                            </div>
+                            <div id="dashboard-upcoming-list" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                                <!-- Popolato dinamicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Mini Health Timeline -->
+                        <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-4 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm">
+                            <h2 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                                <span>🩺</span> Stato di Salute Generale
+                            </h2>
+                            <div id="dashboard-health-status" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Stato dei singoli animali con indicatore semaforico -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Widget scadenze rapide & Notifiche simulate -->
+                    <div class="space-y-6">
+                        <!-- Local Custom Notifications Config Widget -->
+                        <div class="bg-gradient-to-br from-indigo-100 to-indigo-50 dark:from-purple-950/20 dark:to-pink-950/20 p-5 sm:p-6 rounded-3xl border border-indigo-200 dark:border-purple-900 shadow-sm">
+                            <h3 class="font-bold text-md mb-3 flex items-center gap-2 text-pink-700 dark:text-pink-300">
+                                <span>🔔</span> Promemoria & Notifiche PWA
+                            </h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mb-4">Ricevi promemoria prima degli appuntamenti sanitari. Seleziona quando vuoi essere avvisato:</p>
+                            <div class="space-y-2 text-sm">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" checked class="rounded text-pink-600 focus:ring-pink-500 bg-slate-200 border-slate-400">
+                                    <span>Il giorno stesso</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" checked class="rounded text-pink-600 focus:ring-pink-500 bg-slate-200 border-slate-400">
+                                    <span>1 giorno prima</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" checked class="rounded text-pink-600 focus:ring-pink-500 bg-slate-200 border-slate-400">
+                                    <span>3 giorni prima</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" class="rounded text-pink-600 focus:ring-pink-500 bg-slate-200 border-slate-400">
+                                    <span>7 giorni prima</span>
+                                </label>
+                            </div>
+                            <button onclick="saveNotificationSettings()" class="w-full mt-4 bg-pink-600 hover:bg-pink-700 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-sm whitespace-normal break-words">
+                                Salva Configurazione
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Pet Quick Switcher Widget -->
+                        <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-5 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm text-center">
+                            <div class="text-4xl mb-2">🐾</div>
+                            <h3 class="font-bold text-md mb-1">Registra un nuovo cucciolo!</h3>
+                            <p class="text-xs text-slate-500 mb-4">Inizia a tracciare medicine, visite, vaccini e altro ancora.</p>
+                            <button onclick="openAddPetModal()" class="w-full inline-flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-pink-600 hover:from-blue-700 hover:to-pink-700 text-white font-extrabold px-6 py-3 rounded-full text-xs sm:text-sm shadow-md transition-all whitespace-normal break-words">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Aggiungi Animale</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: PETS HOME ================= -->
+            <section id="view-pets" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div>
+                        <h1 class="text-2xl font-bold flex items-center gap-2 text-white">
+                            <span>🐶🐱🐹</span> I Miei Animali Domestici
+                        </h1>
+                        <p class="text-sm text-indigo-100 dark:text-slate-500">Gestisci i tuoi cuccioli e tieni traccia del loro stato di salute.</p>
+                    </div>
+                    <button onclick="openAddPetModal()" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-pink-600 hover:from-blue-700 hover:to-pink-700 text-white font-bold px-4 py-3 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm whitespace-normal break-words">
+                        <i class="fa-solid fa-plus"></i> Aggiungi Nuovo
+                    </button>
+                </div>
+
+                <!-- Pets List Grid -->
+                <div id="pets-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cards popolate dinamicamente -->
+                </div>
+            </section>
+
+            <!-- ================= VIEW: PET DETAILS (Dynamic Tabs) ================= -->
+            <section id="view-pet-details" class="hidden space-y-6">
+                <!-- Back Button, Pet Header & Azioni Rapide -->
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-indigo-50/95 dark:bg-kawaii-cardDark p-4 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm w-full">
+                    <div class="flex items-center space-x-4">
+                        <button onclick="changeView('pets')" class="p-2 bg-indigo-200 dark:bg-purple-950 rounded-xl hover:bg-indigo-300 dark:hover:bg-purple-900 transition-all text-pink-600">
+                            <i class="fa-solid fa-chevron-left text-lg"></i>
+                        </button>
+                        
+                        <!-- Emoji Box con pulsante cambio colore dinamico in sovrapposizione -->
+                        <div class="relative group">
+                            <div class="text-4xl p-2 bg-indigo-200 dark:bg-purple-950 rounded-2xl w-16 h-16 flex items-center justify-center" id="detail-pet-emoji-container">
+                                <span id="detail-pet-emoji">🐶</span>
+                            </div>
+                            <!-- Icona tavolozza 🎨 per avviare il picker colore (visualizzato solo per cane/gatto) -->
+                            <button id="emoji-color-picker-btn" class="absolute -bottom-1 -right-1 w-6 h-6 bg-pink-500 hover:bg-pink-600 text-white rounded-full flex items-center justify-center cursor-pointer shadow-md text-[10px] hidden" onclick="toggleEmojiColorPicker(event)">
+                                🎨
+                            </button>
+                            <!-- Mini-tendina popup per scegliere la variante colore -->
+                            <div id="emoji-color-picker-dropdown" class="absolute left-0 mt-1.5 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-purple-950 rounded-2xl shadow-xl p-2 hidden z-50 flex flex-row space-x-2">
+                                <!-- Popolato dinamicamente da JS -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="text-2xl font-black" id="detail-pet-name">Luna</h1>
+                                <span class="px-2 py-0.5 rounded-full text-xs font-bold text-white" id="detail-pet-status-badge">Ottimo</span>
+                            </div>
+                            <p class="text-xs text-slate-500" id="detail-pet-subtext">Cane • Golden Retriever</p>
+                        </div>
+                    </div>
+
+                    <!-- Sleek "Azioni Rapide" Panel -->
+                    <div class="bg-indigo-100/80 dark:bg-slate-900/40 p-3 rounded-2xl border border-indigo-200 dark:border-purple-900/60 flex items-center gap-2 w-full md:w-auto justify-end flex-wrap">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 hidden lg:inline">⚡ Azioni:</span>
+                        <button onclick="openEditPetForm()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all whitespace-normal break-words flex-1 sm:flex-none">
+                            <i class="fa-solid fa-pen"></i> Modifica Profilo
+                        </button>
+                        <button onclick="deletePetCurrent()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all whitespace-normal break-words flex-1 sm:flex-none">
+                            <i class="fa-solid fa-trash"></i> Rimuovi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tabs Container -->
+                <div class="border-b border-indigo-200 dark:border-purple-950 flex space-x-1 overflow-x-auto scrollbar-none">
+                    <button onclick="switchPetTab('general')" id="tab-btn-general" class="tab-btn py-3 px-5 font-bold text-xs sm:text-sm border-b-4 border-pink-600 text-pink-600 flex items-center gap-2 whitespace-nowrap">
+                        <span>📝</span> Info Generali
+                    </button>
+                    <button onclick="switchPetTab('events')" id="tab-btn-events" class="tab-btn py-3 px-5 font-bold text-xs sm:text-sm border-b-4 border-transparent text-slate-600 hover:text-pink-600 flex items-center gap-2 whitespace-nowrap">
+                        <span>🗓️</span> Scadenze & Cure
+                    </button>
+                </div>
+
+                <!-- TAB CONTENT: General Info -->
+                <div id="pet-tab-general" class="space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Profile Card Details -->
+                        <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-5 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm space-y-4 lg:col-span-2">
+                            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2"><span class="text-xl">📋</span> Dati Anagrafici & Clinici</h2>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <span class="block text-slate-500 text-xs uppercase">Sesso</span>
+                                    <strong id="detail-sex">Femmina</strong>
+                                </div>
+                                <div class="bg-pink-100/50 dark:bg-pink-950/20 p-2.5 rounded-xl border border-pink-200/40">
+                                    <span class="block text-slate-500 text-xs uppercase">Data di Nascita</span>
+                                    <strong id="detail-dob" class="text-slate-800 dark:text-slate-200">12/04/2021</strong>
+                                    <!-- Dynamic Real-Time Age Calculator Output -->
+                                    <span id="detail-age" class="block text-xs text-pink-600 dark:text-pink-400 font-extrabold mt-1">Calcolo età...</span>
+                                </div>
+                                <div>
+                                    <span class="block text-slate-500 text-xs uppercase">Peso</span>
+                                    <strong id="detail-weight">24 kg</strong>
+                                </div>
+                                <div class="p-3 bg-white dark:bg-slate-800/80 rounded-2xl border border-indigo-100 dark:border-purple-900/40">
+                                    <span class="block text-slate-500 text-xs uppercase font-bold mb-1">Numero Microchip & Barcode</span>
+                                    <strong id="detail-microchip" class="text-sm tracking-wider">380260043829102</strong>
+                                    <!-- Interactive Barcode Generator -->
+                                    <div id="detail-barcode-container" class="mt-2 p-2 bg-white rounded-xl border border-slate-200 flex items-center justify-center text-slate-900">
+                                        <!-- Generatore di codice a barre SVG dinamico -->
+                                    </div>
+                                </div>
+                                <div>
+                                    <span class="block text-slate-500 text-xs uppercase">Veterinario Curante</span>
+                                    <strong id="detail-vet">Dott.ssa Rossi (Clinica Vet Smile)</strong>
+                                </div>
+                                <div>
+                                    <span class="block text-slate-500 text-xs uppercase">Alimentazione Abituale</span>
+                                    <strong id="detail-food">Crocchette Monoproteiche al Salmone</strong>
+                                </div>
+                            </div>
+                            
+                            <hr class="border-indigo-200 dark:border-purple-950">
+                            
+                            <!-- Allergie, Patologie, Note -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-red-50/50 dark:bg-red-950/10 p-3.5 rounded-2xl border border-red-200/60">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300">Allergie importanti</span>
+                                    <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300" id="detail-allergies">Allergica ai cereali, pollo e morso di pulce.</p>
+                                </div>
+                                <div class="bg-amber-50/50 dark:bg-amber-950/10 p-3.5 rounded-2xl border border-amber-200/60">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Patologie attive</span>
+                                    <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300" id="detail-pathologies">Dermatite atopica stagionale.</p>
+                                </div>
+                                <div class="bg-blue-50/50 dark:bg-blue-950/10 p-3.5 rounded-2xl border border-blue-200/60">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Farmaci quotidiani</span>
+                                    <p class="text-xs sm:text-sm mt-1.5 text-slate-700 dark:text-slate-300" id="detail-meds">Nessuno di continuo.</p>
+                                </div>
+                                <div class="bg-purple-50/50 dark:bg-purple-950/10 p-3.5 rounded-2xl border border-purple-200/60">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Note Varie</span>
+                                    <p class="text-xs sm:text-sm mt-1.5 italic text-slate-600 dark:text-slate-400" id="detail-notes">Ha molta paura del termometro!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Completed Treatments History -->
+                        <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-5 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm space-y-4">
+                            <h2 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                                <span>✅</span> Storico Trattamenti Completati
+                            </h2>
+                            <p class="text-xs text-slate-500">Cronologia di tutte le medicine somministrate, vaccinazioni e visite veterinarie effettuate con successo.</p>
+                            <div id="detail-treatment-history" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                                <!-- Popolato dinamicamente -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTENT: Events and Deadlines -->
+                <div id="pet-tab-events" class="hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5 w-full sm:w-auto">
+                            <button onclick="filterPetEvents('all')" class="event-filter-btn px-3 py-2 rounded-full text-xs font-bold bg-pink-600 text-white shadow-sm flex-1 sm:flex-none whitespace-normal break-words text-center">Tutti</button>
+                            <button onclick="filterPetEvents('upcoming')" class="event-filter-btn px-3 py-2 rounded-full text-xs font-bold bg-indigo-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex-1 sm:flex-none whitespace-normal break-words text-center">In arrivo</button>
+                            <button onclick="filterPetEvents('completed')" class="event-filter-btn px-3 py-2 rounded-full text-xs font-bold bg-indigo-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex-1 sm:flex-none whitespace-normal break-words text-center">Completati</button>
+                        </div>
+                        <button onclick="openAddEventModal()" class="w-full sm:w-auto bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 py-2.5 rounded-2xl text-xs flex items-center justify-center gap-1 shadow-sm whitespace-normal break-words text-center">
+                            <i class="fa-solid fa-plus"></i> Nuovo Trattamento/Visita
+                        </button>
+                    </div>
+
+                    <div id="pet-events-list" class="space-y-4">
+                        <!-- Popolato dinamicamente da eventi dell'animale -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: CALENDAR ================= -->
+            <section id="view-calendar" class="hidden space-y-6">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-indigo-50/95 dark:bg-kawaii-cardDark p-4 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm">
+                    <div>
+                        <h1 class="text-2xl font-bold flex items-center gap-2 text-slate-800 dark:text-slate-100"><span>📅</span> Calendario Salute</h1>
+                        <p class="text-sm text-slate-500">Pianifica e riprogramma comodamente i trattamenti.</p>
+                    </div>
+                    <div class="flex items-center space-x-2 w-full sm:w-auto justify-between sm:justify-end">
+                        <button onclick="prevCalendarMonth()" class="p-2.5 bg-indigo-200 dark:bg-purple-950 hover:bg-indigo-300 dark:hover:bg-purple-900 rounded-xl text-pink-600 transition-all">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <span id="calendar-current-month" class="font-bold text-sm sm:text-md px-4 min-w-[120px] text-center text-slate-800 dark:text-slate-100">Giugno 2026</span>
+                        <button onclick="nextCalendarMonth()" class="p-2.5 bg-indigo-200 dark:bg-purple-950 hover:bg-indigo-300 dark:hover:bg-purple-900 rounded-xl text-pink-600 transition-all">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calendar Main Grid Wrapper -->
+                <div class="bg-indigo-50 dark:bg-kawaii-cardDark rounded-3xl border border-indigo-200 dark:border-purple-950 shadow-sm overflow-hidden">
+                    <!-- Weekdays header -->
+                    <div class="grid grid-cols-7 bg-pink-600 text-white text-center font-bold py-3 text-[10px] sm:text-sm">
+                        <div>Dom</div>
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mer</div>
+                        <div>Gio</div>
+                        <div>Ven</div>
+                        <div>Sab</div>
+                    </div>
+
+                    <!-- Days Grid -->
+                    <div id="calendar-days-grid" class="grid grid-cols-7 gap-[1px] bg-indigo-200 dark:bg-purple-950 min-h-[350px]">
+                        <!-- Popolato dinamicamente -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= VIEW: SETTINGS ================= -->
+            <section id="view-settings" class="hidden space-y-6">
+                <div>
+                    <h1 class="text-2xl font-bold flex items-center gap-2 text-white"><span>⚙️</span> Impostazioni</h1>
+                    <p class="text-sm text-indigo-100 dark:text-slate-500">Configura le preferenze di Pawsome Life ed esporta i tuoi dati.</p>
+                </div>
+
+                <!-- Backup & Import/Export Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-5 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm space-y-4">
+                        <h2 class="text-md font-bold flex items-center gap-2"><span>💾</span> Backup Dati Locale</h2>
+                        <p class="text-xs text-slate-500">Esporta i dati completi dei tuoi animali domestici in formato JSON o scarica un report in formato CSV.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="exportJSONBackup()" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs whitespace-normal break-words flex-1 text-center">
+                                Esporta JSON
+                            </button>
+                            <button onclick="exportCSVData()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs whitespace-normal break-words flex-1 text-center">
+                                Esporta CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50/95 dark:bg-kawaii-cardDark p-5 sm:p-6 rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm space-y-4">
+                        <h2 class="text-md font-bold flex items-center gap-2"><span>📥</span> Importa Dati</h2>
+                        <p class="text-xs text-slate-500">Ripristina un backup precedentemente salvato. Nota: questo sovrascriverà l'archivio corrente.</p>
+                        <div>
+                            <input type="file" id="import-file-input" onchange="importJSONBackup(event)" accept=".json" class="hidden">
+                            <button onclick="document.getElementById('import-file-input').click()" class="w-full bg-indigo-100 dark:bg-slate-800 hover:bg-indigo-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3.5 rounded-xl text-xs border-2 border-dashed border-pink-400 whitespace-normal break-words text-center">
+                                Seleziona File JSON
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- MOBILE BOTTOM NAVIGATION BAR -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-indigo-50/95 dark:bg-kawaii-cardDark/95 border-t border-indigo-200 dark:border-purple-950 shadow-lg px-2 py-3 flex justify-around items-center rounded-t-3xl">
+        <button onclick="changeView('dashboard')" id="mobile-nav-dashboard" class="flex flex-col items-center justify-center space-y-1 text-pink-600 dark:text-purple-300 font-bold text-[11px] focus:outline-none flex-1">
+            <span class="text-lg">🏠</span>
+            <span class="truncate max-w-[70px]">Dashboard</span>
+        </button>
+        <button onclick="changeView('pets')" id="mobile-nav-pets" class="flex flex-col items-center justify-center space-y-1 text-slate-600 dark:text-slate-300 font-bold text-[11px] focus:outline-none flex-1">
+            <span class="text-lg">🐶</span>
+            <span class="truncate max-w-[70px]">Animali</span>
+        </button>
+        <button onclick="changeView('calendar')" id="mobile-nav-calendar" class="flex flex-col items-center justify-center space-y-1 text-slate-600 dark:text-slate-300 font-bold text-[11px] focus:outline-none flex-1">
+            <span class="text-lg">📅</span>
+            <span class="truncate max-w-[70px]">Calendario</span>
+        </button>
+        <button onclick="changeView('settings')" id="mobile-nav-settings" class="flex flex-col items-center justify-center space-y-1 text-slate-600 dark:text-slate-300 font-bold text-[11px] focus:outline-none flex-1">
+            <span class="text-lg">⚙️</span>
+            <span class="truncate max-w-[70px]">Opzioni</span>
+        </button>
+    </div>
+
+    <!-- ================= MODALS & FORMS ================= -->
+
+    <!-- CUSTOM CONFIRM MODAL (NO WINDOW.CONFIRM) -->
+    <div id="modal-confirm" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3">
+        <div class="bg-indigo-50 dark:bg-kawaii-cardDark w-full max-w-sm rounded-3xl overflow-hidden border-2 border-pink-300 dark:border-purple-950 shadow-2xl p-6 text-center animate-bounce-subtle">
+            <span class="text-4xl mb-3 block">⚠️</span>
+            <h3 class="font-bold text-lg mb-2 text-slate-800 dark:text-slate-100" id="confirm-modal-title">Sei sicuro?</h3>
+            <p class="text-xs text-slate-500 mb-6" id="confirm-modal-body">Questa operazione non potrà essere annullata in alcun modo.</p>
+            <div class="flex space-x-3 justify-center">
+                <button id="confirm-cancel-btn" class="px-4 py-2 bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold rounded-xl text-xs sm:text-sm transition-all">Annulla</button>
+                <button id="confirm-ok-btn" class="px-5 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md">Elimina</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD/EDIT PET -->
+    <div id="modal-pet" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3">
+        <div class="bg-indigo-50 dark:bg-kawaii-cardDark w-full max-w-lg rounded-3xl overflow-hidden border border-indigo-200 dark:border-purple-950 shadow-2xl animate-bounce-subtle">
+            <div class="bg-pink-600 p-4 text-white flex justify-between items-center">
+                <h3 id="modal-pet-title" class="font-bold text-lg whitespace-normal break-words">🐾 Aggiungi Nuovo Cucciolo</h3>
+                <button onclick="closePetModal()" class="text-white hover:text-pink-100 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-pet" onsubmit="savePetForm(event)" class="p-4 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <input type="hidden" id="pet-id">
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Nome</label>
+                        <input type="text" id="pet-name" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Avatar / Specie</label>
+                        <select id="pet-emoji" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                            <option value="🐶">🐶 Cane</option>
+                            <option value="🐱">🐱 Gatto</option>
+                            <option value="🐰">🐰 Coniglio</option>
+                            <option value="🐹">🐹 Criceto</option>
+                            <option value="🐹">🐹 Cavia</option>
+                            <option value="🐦">🐦 Canarino</option>
+                            <option value="🦦">🦦 Furetto</option>
+                            <option value="🦉">🦉 Gufo</option>
+                            <option value="🦔">🦔 Riccio</option>
+                            <option value="🐭">🐭 Topo</option>
+                            <option value="🦎">🦎 Rettile</option>
+                            <option value="🦜">🦜 Pappagallo</option>
+                            <option value="🐢">🐢 Tartaruga</option>
+                            <option value="🐟">🐟 Pesce</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Specie</label>
+                        <input type="text" id="pet-species" required placeholder="Esempio: Cane" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Razza / Dettaglio</label>
+                        <input type="text" id="pet-breed" placeholder="Esempio: Beagle o N/D" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Sesso</label>
+                        <select id="pet-sex" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                            <option value="Maschio">Maschio</option>
+                            <option value="Femmina">Femmina</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Data Nascita</label>
+                        <input type="date" id="pet-dob" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Peso (kg)</label>
+                        <input type="number" step="0.1" id="pet-weight" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Microchip</label>
+                        <input type="text" id="pet-microchip" placeholder="Es. 380260043829102" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Veterinario</label>
+                        <input type="text" id="pet-vet" placeholder="Dottore / Clinica..." class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Allergie</label>
+                    <input type="text" id="pet-allergies" placeholder="Es. Nessuna" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Patologie / Terapie</label>
+                    <input type="text" id="pet-pathologies" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Alimentazione</label>
+                    <input type="text" id="pet-food" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Note Libere</label>
+                    <textarea id="pet-notes" rows="2" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closePetModal()" class="px-4 py-2.5 bg-slate-300 text-slate-800 rounded-xl text-xs sm:text-sm font-bold whitespace-normal break-words text-center">Annulla</button>
+                    <button type="submit" class="px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl text-xs sm:text-sm whitespace-normal break-words text-center">Salva</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD/EDIT EVENT -->
+    <div id="modal-event" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden p-3">
+        <div class="bg-indigo-50 dark:bg-kawaii-cardDark w-full max-w-lg rounded-3xl overflow-hidden border border-indigo-200 dark:border-purple-950 shadow-2xl animate-bounce-subtle">
+            <div class="bg-pink-600 p-4 text-white flex justify-between items-center">
+                <h3 id="modal-event-title" class="font-bold text-lg whitespace-normal break-words">💉 Nuovo Trattamento / Visita</h3>
+                <button onclick="closeEventModal()" class="text-white hover:text-pink-100 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="form-event" onsubmit="saveEventForm(event)" class="p-4 sm:p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                <input type="hidden" id="event-id">
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Seleziona Animale Domestico</label>
+                    <select id="event-pet-id" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                        <!-- Popolato dinamicamente -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Titolo Attività</label>
+                        <input type="text" id="event-title" required placeholder="Esempio: Vaccino Rabbia" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Categoria</label>
+                        <select id="event-category" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                            <option value="vaccini">💉 Vaccini (Blu)</option>
+                            <option value="medicine">💊 Medicine (Verde)</option>
+                            <option value="visite">🩺 Visita Veterinaria (Rosso)</option>
+                            <option value="controlli">🦴 Controlli Periodici (Arancio)</option>
+                            <option value="toelettatura">🎀 Toelettatura (Fucsia)</option>
+                            <option value="note">📝 Nota Libera (Viola)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Data</label>
+                        <input type="date" id="event-date" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Ora</label>
+                        <input type="time" id="event-time" required class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Luogo</label>
+                        <input type="text" id="event-location" placeholder="Clinica, Toeletta..." class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Veterinario Operatore</label>
+                        <input type="text" id="event-vet" placeholder="Nome Medico..." class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Ripetizione / Frequenza</label>
+                        <select id="event-recurrence" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                            <option value="none">Una volta sola</option>
+                            <option value="monthly">Mensile</option>
+                            <option value="quarterly">Trimestrale</option>
+                            <option value="quadrimestral">Quadrimestrale (Ogni 4 mesi)</option>
+                            <option value="semiannual">Semestrale</option>
+                            <option value="yearly">Annuale</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase mb-1">Livello Priorità</label>
+                        <select id="event-priority" class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100">
+                            <option value="low">🟢 Bassa</option>
+                            <option value="medium">🟡 Media</option>
+                            <option value="high">🔴 Alta (Urgente!)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase mb-1">Note descrittive</label>
+                    <textarea id="event-description" rows="2" placeholder="Es. Dare a stomaco pieno..." class="w-full p-2.5 border-2 border-indigo-200 dark:border-purple-900 dark:bg-slate-900 rounded-xl text-sm focus:outline-none focus:border-pink-500 bg-white text-slate-800 dark:text-slate-100"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end space-x-2">
+                    <button type="button" onclick="closeEventModal()" class="px-4 py-2.5 bg-slate-300 text-slate-800 rounded-xl text-xs sm:text-sm font-bold whitespace-normal break-words text-center">Annulla</button>
+                    <button type="submit" class="px-5 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl text-xs sm:text-sm whitespace-normal break-words text-center">Pianifica</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- KAWAII CUSTOM TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+    <!-- ================= APP LOGIC (JAVASCRIPT) ================= -->
+    <script>
+        // --- BASE CONFIGURATION & STATE ---
+        let state = {
+            pets: [],
+            events: [],
+            settings: {
+                theme: 'light'
+            }
+        };
+
+        const categoriesData = {
+            vaccini: { label: 'Vaccini', color: 'bg-blue-500', text: 'text-blue-500', icon: '💉' },
+            medicine: { label: 'Medicine', color: 'bg-emerald-500', text: 'text-emerald-500', icon: '💊' },
+            visite: { label: 'Visite', color: 'bg-rose-500', text: 'text-rose-500', icon: '🩺' },
+            controlli: { label: 'Controlli', color: 'bg-amber-500', text: 'text-amber-500', icon: '🦴' },
+            toelettatura: { label: 'Toelettatura', color: 'bg-fuchsia-500', text: 'text-fuchsia-500', icon: '🎀' },
+            note: { label: 'Note', color: 'bg-purple-500', text: 'text-purple-500', icon: '📝' }
+        };
+
+        let currentActiveView = 'dashboard';
+        let currentSelectedPetId = null;
+        let activePetTab = 'general';
+        let currentCalendarDate = new Date();
+        let eventFilterActive = 'all';
+
+        // --- CUSTOM CONFIRM MODAL CONTROLLER ---
+        let confirmCallback = null;
+
+        function showCustomConfirm(title, message, onConfirm) {
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-body').textContent = message;
+            document.getElementById('modal-confirm').classList.remove('hidden');
+            confirmCallback = onConfirm;
+        }
+
+        function closeCustomConfirm() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+            confirmCallback = null;
+        }
+
+        document.getElementById('confirm-cancel-btn').onclick = closeCustomConfirm;
+        document.getElementById('confirm-ok-btn').onclick = () => {
+            if (confirmCallback) confirmCallback();
+            closeCustomConfirm();
+        };
+
+        // --- CORE INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            loadLocalData();
+            initTheme();
+            renderAllViews();
+        });
+
+        // --- SEED DUMMY DATA ---
+        function seedInitialData() {
+            const dummyPets = [
+                {
+                    id: 'pet-1',
+                    name: 'Luna',
+                    emoji: '🐶',
+                    species: 'Cane',
+                    breed: 'Golden Retriever',
+                    sex: 'Femmina',
+                    dob: '2021-04-12',
+                    weight: 24.5,
+                    microchip: '380260043829102',
+                    vet: 'Clinica Vet Smile',
+                    allergies: 'Cereali, morso di pulce',
+                    pathologies: 'Nessuna',
+                    meds: 'Nessuno di continuo',
+                    food: 'Crocchette Monoproteiche',
+                    notes: 'Estremamente socievole ma ha paura del termometro.'
+                },
+                {
+                    id: 'pet-2',
+                    name: 'Briciola',
+                    emoji: '🐱',
+                    species: 'Gatto',
+                    breed: 'Persiano Bianco',
+                    sex: 'Maschio',
+                    dob: '2022-09-01',
+                    weight: 4.8,
+                    microchip: '380260055283940',
+                    vet: 'Studio Dr. Bianchi',
+                    allergies: 'Lattosio',
+                    pathologies: 'Asma felina sporadica',
+                    meds: 'Cortisone spray al bisogno',
+                    food: 'Wet food Urinary care',
+                    notes: 'Adora dormire sopra la tastiera del portatile.'
+                }
+            ];
+
+            const dummyEvents = [
+                {
+                    id: 'evt-1',
+                    petId: 'pet-1',
+                    title: 'Vaccino Esavalente Richiamo',
+                    category: 'vaccini',
+                    date: '2026-06-25',
+                    time: '10:30',
+                    location: 'Clinica Vet Smile',
+                    vet: 'Dott.ssa Rossi',
+                    recurrence: 'yearly',
+                    priority: 'high',
+                    completed: false,
+                    description: 'Richiamo vaccino annuale obbligatorio.'
+                },
+                {
+                    id: 'evt-2',
+                    petId: 'pet-1',
+                    title: 'Antiparassitario Nexgard',
+                    category: 'medicine',
+                    date: '2026-06-19',
+                    time: '09:00',
+                    location: 'Casa',
+                    vet: 'Nessuno',
+                    recurrence: 'monthly',
+                    priority: 'medium',
+                    completed: false,
+                    description: 'Somministrare la pastiglia masticabile contro pulci e zecche.'
+                },
+                {
+                    id: 'evt-3',
+                    petId: 'pet-2',
+                    title: 'Controllo Visita Asma',
+                    category: 'visite',
+                    date: '2026-06-18',
+                    time: '17:00',
+                    location: 'Studio Dr. Bianchi',
+                    vet: 'Dr. Bianchi',
+                    recurrence: 'none',
+                    priority: 'high',
+                    completed: true,
+                    description: 'Visita di controllo delle vie respiratorie.'
+                }
+            ];
+
+            state.pets = dummyPets;
+            state.events = dummyEvents;
+            saveLocalData();
+        }
+
+        // --- LOCAL STORAGE WRAPPERS ---
+        function loadLocalData() {
+            const saved = localStorage.getItem('pawsome_life_data');
+            if (saved) {
+                try {
+                    state = JSON.parse(saved);
+                } catch(e) {
+                    console.error("Errore lettura dati. Carico i demo.");
+                    seedInitialData();
+                }
+            } else {
+                seedInitialData();
+            }
+        }
+
+        function saveLocalData() {
+            localStorage.setItem('pawsome_life_data', JSON.stringify(state));
+        }
+
+        // --- THEME MANAGEMENT ---
+        function initTheme() {
+            if (state.settings.theme === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-lg text-yellow-400';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon text-lg text-slate-700';
+            }
+        }
+
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                state.settings.theme = 'light';
+                document.getElementById('theme-icon').className = 'fa-solid fa-moon text-lg text-slate-700';
+                showToast("Splende il sole! Modalità chiara attivata ☀️", "success");
+            } else {
+                document.documentElement.classList.add('dark');
+                state.settings.theme = 'dark';
+                document.getElementById('theme-icon').className = 'fa-solid fa-sun text-lg text-yellow-400';
+                showToast("Buonanotte! Modalità scura attivata 🌙", "success");
+            }
+            saveLocalData();
+        }
+
+        // --- AGE CALCULATOR UTILITY ---
+        function calculateAge(dobString) {
+            if (!dobString) return 'N/D';
+            const dob = new Date(dobString);
+            const today = new Date();
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            
+            if (months < 0 || (months === 0 && today.getDate() < dob.getDate())) {
+                years--;
+                months += 12;
+            }
+            if (today.getDate() < dob.getDate()) {
+                months--;
+            }
+            if (months < 0) {
+                months = 11;
+            }
+            
+            let ageParts = [];
+            if (years > 0) ageParts.push(`${years} ${years === 1 ? 'anno' : 'anni'}`);
+            if (months > 0 || years === 0) ageParts.push(`${months} ${months === 1 ? 'mese' : 'mesi'}`);
+            
+            return ageParts.length > 0 ? ageParts.join(', ') : 'Meno di un mese';
+        }
+
+        // --- OFFLINE BARCODE SVG GENERATOR (Code 39 Encoding) ---
+        function generateBarcodeSVG(text) {
+            if (!text || text.trim() === '' || text.toLowerCase() === 'n/d') return '';
+            const cleanText = text.replace(/[^A-Z0-9]/ig, '').toUpperCase();
+            if (cleanText.length === 0) return '';
+            
+            const code39 = {
+                '0': '101001101101', '1': '110100101011', '2': '101100101011', '3': '110110010101',
+                '4': '101001101011', '5': '110100110101', '6': '101100110101', '7': '101001011011',
+                '8': '110100101101', '9': '101100101101', 'A': '110101001011', 'B': '101101001011',
+                'C': '110110100101', 'D': '101011001011', 'E': '110101100101', 'F': '101101100101',
+                'G': '101010011011', 'H': '110101001101', 'I': '101101001101', 'J': '101011001101',
+                'K': '110101010011', 'L': '101101010011', 'M': '110110101001', 'N': '101011010011',
+                'O': '110101101001', 'P': '101101101001', 'Q': '101010110011', 'R': '110101011001',
+                'S': '101101011001', 'T': '101011011001', 'U': '110010101011', 'V': '100110101011',
+                'W': '110011010101', 'X': '100101101011', 'Y': '110010110101', 'Z': '100110110101',
+                '-': '100101011011', '.': '110010101101', ' ': '100110101101', '*': '100101101101'
+            };
+            
+            const encodedText = '*' + cleanText + '*';
+            let binString = '';
+            for (let i = 0; i < encodedText.length; i++) {
+                const char = encodedText[i];
+                const bin = code39[char] || code39[' '];
+                binString += bin + '0'; 
+            }
+            
+            const barWidth = 1.6;
+            const height = 30;
+            let svgHtml = `<svg width="100%" height="${height + 15}" viewBox="0 0 ${binString.length * barWidth} ${height + 15}" xmlns="http://www.w3.org/2000/svg" class="mx-auto">`;
+            svgHtml += `<g fill="currentColor">`;
+            for (let i = 0; i < binString.length; i++) {
+                if (binString[i] === '1') {
+                    svgHtml += `<rect x="${i * barWidth}" y="0" width="${barWidth}" height="${height}" />`;
+                }
+            }
+            svgHtml += `</g>`;
+            svgHtml += `<text x="50%" y="${height + 12}" text-anchor="middle" font-size="8.5" font-family="monospace" fill="currentColor">${cleanText}</text>`;
+            svgHtml += `</svg>`;
+            return svgHtml;
+        }
+
+        // --- RECURRENCE GENERATION CALCULATOR (Include Quadrimestrale) ---
+        function generateFutureEvents(baseEvent) {
+            if (baseEvent.recurrence === 'none') return [];
+            
+            const occurrences = [];
+            const startDate = new Date(baseEvent.date);
+            let monthsToAdd = 0;
+            let count = 0;
+            
+            switch(baseEvent.recurrence) {
+                case 'monthly': monthsToAdd = 1; count = 12; break; // 1 anno mensile
+                case 'quarterly': monthsToAdd = 3; count = 4; break; // 1 anno trimestrale
+                case 'quadrimestral': monthsToAdd = 4; count = 3; break; // 1 anno quadrimestrale
+                case 'semiannual': monthsToAdd = 6; count = 2; break; // 1 anno semestrale
+                case 'yearly': monthsToAdd = 12; count = 2; break; // 2 anni annuale
+            }
+            
+            for (let i = 1; i <= count; i++) {
+                const nextDate = new Date(startDate);
+                nextDate.setMonth(nextDate.getMonth() + (monthsToAdd * i));
+                
+                const yyyy = nextDate.getFullYear();
+                const mm = String(nextDate.getMonth() + 1).padStart(2, '0');
+                const dd = String(nextDate.getDate()).padStart(2, '0');
+                const dateString = `${yyyy}-${mm}-${dd}`;
+                
+                occurrences.push({
+                    id: `evt-rec-${baseEvent.id}-${i}-${Date.now()}`,
+                    parentId: baseEvent.id, 
+                    petId: baseEvent.petId,
+                    title: `${baseEvent.title} (Ricorrente)`,
+                    category: baseEvent.category,
+                    date: dateString,
+                    time: baseEvent.time,
+                    location: baseEvent.location,
+                    vet: baseEvent.vet,
+                    recurrence: 'none', 
+                    priority: baseEvent.priority,
+                    completed: false,
+                    description: baseEvent.description || ''
+                });
+            }
+            return occurrences;
+        }
+
+        // --- VIEW SWITCHING MANAGER (SPA) ---
+        function changeView(viewId, petId = null) {
+            currentActiveView = viewId;
+            
+            // Nascondi tutte le sezioni
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-pets').classList.add('hidden');
+            document.getElementById('view-pet-details').classList.add('hidden');
+            document.getElementById('view-calendar').classList.add('hidden');
+            document.getElementById('view-settings').classList.add('hidden');
+
+            // Rimuovi colori attivi sidebar desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = "nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-slate-700 dark:text-slate-300 hover:bg-indigo-100/50 dark:hover:bg-purple-950/30";
+            });
+
+            // Rimuovi colori attivi barra navigazione mobile
+            document.querySelectorAll('[id^="mobile-nav-"]').forEach(btn => {
+                btn.className = "flex flex-col items-center justify-center space-y-1 text-slate-600 dark:text-slate-300 font-bold text-[11px] focus:outline-none flex-1";
+            });
+
+            // Chiudi il selettore di colori emoji se aperto
+            hideEmojiColorPicker();
+
+            // Attiva vista corretta
+            if (viewId === 'pet-details' && petId) {
+                currentSelectedPetId = petId;
+                renderPetDetails();
+                document.getElementById('view-pet-details').classList.remove('hidden');
+            } else {
+                const targetView = document.getElementById(`view-${viewId}`);
+                if (targetView) targetView.classList.remove('hidden');
+                
+                const navBtn = document.getElementById(`nav-${viewId}`);
+                if (navBtn) {
+                    navBtn.className = "nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold transition-all text-pink-700 dark:text-purple-300 bg-indigo-100/80 dark:bg-purple-950/50";
+                }
+
+                const mobileNavBtn = document.getElementById(`mobile-nav-${viewId}`);
+                if (mobileNavBtn) {
+                    mobileNavBtn.className = "flex flex-col items-center justify-center space-y-1 text-pink-700 dark:text-pink-500 font-bold text-[11px] focus:outline-none flex-1";
+                }
+            }
+
+            renderAllViews();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderAllViews() {
+            renderSidebar();
+            renderDashboard();
+            renderPetsGrid();
+            renderCalendar();
+        }
+
+        // --- RENDER COMPONENT: SIDEBAR ---
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-pet-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            state.pets.forEach(pet => {
+                const isSelected = (currentActiveView === 'pet-details' && currentSelectedPetId === pet.id);
+                const btn = document.createElement('button');
+                btn.onclick = () => changeView('pet-details', pet.id);
+                btn.className = `w-full flex items-center space-x-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all whitespace-normal break-words ${
+                    isSelected ? 'bg-indigo-200 text-slate-800 dark:bg-purple-950/70 dark:text-purple-300' : 'text-slate-700 dark:text-slate-400 hover:bg-indigo-100/50'
+                }`;
+                btn.innerHTML = `<span>${pet.emoji}</span> <span class="truncate">${pet.name}</span>`;
+                container.appendChild(btn);
+            });
+        }
+
+        // --- RENDER COMPONENT: DASHBOARD ---
+        function renderDashboard() {
+            document.getElementById('stat-pet-count').textContent = state.pets.length;
+            
+            const todayStr = getTodayString();
+            const todayEvents = state.events.filter(e => e.date === todayStr);
+            document.getElementById('stat-today-events').textContent = todayEvents.length;
+
+            const weekEvents = state.events.filter(e => isThisWeek(new Date(e.date)));
+            document.getElementById('stat-week-events').textContent = weekEvents.length;
+
+            const overdueEvents = state.events.filter(e => e.date < todayStr && !e.completed);
+            document.getElementById('stat-overdue-events').textContent = overdueEvents.length;
+
+            // Render Scadenze Imminenti
+            const upcomingContainer = document.getElementById('dashboard-upcoming-list');
+            upcomingContainer.innerHTML = '';
+
+            const sortedEvents = [...state.events].sort((a,b) => new Date(a.date) - new Date(b.date));
+            if (sortedEvents.length === 0) {
+                upcomingContainer.innerHTML = `
+                    <div class="text-center py-6 text-slate-500">
+                        <span class="text-3xl block mb-2">🎉</span>
+                        <p class="text-xs">Nessun evento o scadenza pianificata!</p>
+                    </div>
+                `;
+            } else {
+                sortedEvents.forEach(evt => {
+                    const pet = state.pets.find(p => p.id === evt.petId);
+                    if (!pet) return;
+                    
+                    const cat = categoriesData[evt.category] || categoriesData.note;
+                    const isOverdue = evt.date < todayStr && !evt.completed;
+                    
+                    const item = document.createElement('div');
+                    item.className = `p-4 rounded-2xl border flex flex-col md:flex-row justify-between items-start md:items-center gap-3 transition-all ${
+                        evt.completed ? 'bg-indigo-100/50 dark:bg-slate-900/30 opacity-70' : isOverdue ? 'bg-red-100/50 dark:bg-red-950/10 border-red-300' : 'bg-white dark:bg-slate-900 border-indigo-200 dark:border-purple-950'
+                    }`;
+
+                    item.innerHTML = `
+                        <div class="flex items-center space-x-3 w-full md:w-auto min-w-0 flex-1">
+                            <span class="text-3xl p-1.5 bg-indigo-100 dark:bg-slate-800 rounded-xl flex-shrink-0">${pet.emoji}</span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h4 class="font-bold text-sm truncate ${evt.completed ? 'line-through text-slate-500' : ''}">${evt.title}</h4>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white ${cat.color} whitespace-nowrap">${cat.icon} ${cat.label}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-500 truncate">Per ${pet.name} • ${formatDateIT(evt.date)} ore ${evt.time}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-1.5 w-full md:w-auto justify-end flex-wrap md:flex-nowrap gap-1 mt-2 md:mt-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200 dark:border-purple-900/40">
+                            <button onclick="toggleEventCompletion('${evt.id}')" class="px-3 py-1.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1 border whitespace-nowrap flex-1 md:flex-initial min-h-[36px] ${
+                                evt.completed ? 'bg-green-100 text-green-700 border-green-300' : 'bg-slate-50 text-slate-700 hover:bg-slate-200'
+                            }">
+                                <i class="fa-solid ${evt.completed ? 'fa-check' : 'fa-circle-notch'}"></i>
+                                <span>${evt.completed ? 'Fatto' : 'Completa'}</span>
+                            </button>
+                            <button onclick="duplicateEvent('${evt.id}')" class="p-2 bg-slate-50 hover:bg-slate-200 rounded-xl text-slate-500 min-h-[36px] min-w-[36px] flex items-center justify-center flex-shrink-0" title="Duplica"><i class="fa-solid fa-copy"></i></button>
+                            <button onclick="openEditEventModal('${evt.id}')" class="p-2 bg-slate-50 hover:bg-slate-200 rounded-xl text-slate-500 min-h-[36px] min-w-[36px] flex items-center justify-center flex-shrink-0" title="Modifica"><i class="fa-solid fa-pen"></i></button>
+                        </div>
+                    `;
+                    upcomingContainer.appendChild(item);
+                });
+            }
+
+            // Render Stato di Salute Generale degli Animali
+            const healthStatusContainer = document.getElementById('dashboard-health-status');
+            healthStatusContainer.innerHTML = '';
+
+            if (state.pets.length === 0) {
+                healthStatusContainer.innerHTML = `
+                    <div class="col-span-2 text-center py-4 text-slate-500 text-xs">
+                        Nessun animale registrato per visualizzarne lo stato clinico.
+                    </div>
+                `;
+            } else {
+                state.pets.forEach(pet => {
+                    const petEvents = state.events.filter(e => e.petId === pet.id && !e.completed);
+                    const overdue = petEvents.filter(e => e.date < todayStr);
+                    const urgent = petEvents.filter(e => e.priority === 'high');
+
+                    let statusText = 'Perfetto';
+                    let statusColor = 'bg-green-500';
+                    let statusBorder = 'border-indigo-200/90';
+
+                    if (overdue.length > 0) {
+                        statusText = 'In Ritardo';
+                        statusColor = 'bg-red-500 animate-pulse';
+                        statusBorder = 'border-red-300';
+                    } else if (urgent.length > 0) {
+                        statusText = 'Attenzione';
+                        statusColor = 'bg-yellow-500';
+                        statusBorder = 'border-yellow-300';
+                    }
+
+                    const card = document.createElement('div');
+                    card.onclick = () => changeView('pet-details', pet.id);
+                    card.className = `p-4 rounded-2xl border ${statusBorder} dark:border-purple-950 bg-white/75 dark:bg-slate-900/30 flex justify-between items-center cursor-pointer hover:scale-[1.02]`;
+                    card.innerHTML = `
+                        <div class="flex items-center space-x-3 min-w-0">
+                            <span class="text-3xl flex-shrink-0">${pet.emoji}</span>
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-sm truncate">${pet.name}</h4>
+                                <p class="text-[10px] text-slate-500 truncate">Microchip: ${pet.microchip || 'N/D'}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-1.5 flex-shrink-0">
+                            <span class="w-2.5 h-2.5 rounded-full ${statusColor}"></span>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">${statusText}</span>
+                        </div>
+                    `;
+                    healthStatusContainer.appendChild(card);
+                });
+            }
+        }
+
+        // --- RENDER COMPONENT: PETS GRID ---
+        function renderPetsGrid() {
+            const grid = document.getElementById('pets-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            if (state.pets.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-indigo-50 dark:bg-kawaii-cardDark rounded-3xl border border-dashed border-indigo-300 p-8">
+                        <span class="text-5xl block mb-3">🐰🐹🐱🐶</span>
+                        <h3 class="font-bold text-lg mb-1">Nessun cucciolo registrato</h3>
+                        <p class="text-slate-500 text-sm mb-6">Inizia aggiungendo il tuo primo animale per sbloccare l'applicazione.</p>
+                        <button onclick="openAddPetModal()" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-6 py-2.5 rounded-full text-sm">
+                            Registra Ora
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            state.pets.forEach(pet => {
+                const petEvts = state.events.filter(e => e.petId === pet.id && !e.completed).sort((a,b) => new Date(a.date) - new Date(b.date));
+                const nextEventStr = petEvts.length > 0 ? `${formatDateIT(petEvts[0].date)} - ${petEvts[0].title}` : 'Nessuna';
+
+                const todayStr = getTodayString();
+                const hasOverdue = petEvts.some(e => e.date < todayStr);
+                const hasHighPriority = petEvts.some(e => e.priority === 'high');
+
+                let dotColor = 'bg-green-500';
+                let statusLabel = 'In Regola';
+                if (hasOverdue) {
+                    dotColor = 'bg-red-500';
+                    statusLabel = 'Scadenze Superate!';
+                } else if (hasHighPriority) {
+                    dotColor = 'bg-yellow-500';
+                    statusLabel = 'Cure urgenti';
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-indigo-50/95 dark:bg-kawaii-cardDark rounded-3xl border border-indigo-200/90 dark:border-purple-950 shadow-sm p-5 hover:shadow-md transition-all cursor-pointer hover:scale-[1.01]";
+                card.onclick = () => changeView('pet-details', pet.id);
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-4xl p-2 bg-indigo-100 dark:bg-purple-950 rounded-2xl animate-kawaii-float inline-block">${pet.emoji}</span>
+                        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full text-[10px] font-bold ${hasOverdue ? 'bg-red-500 text-white' : 'bg-indigo-200 dark:bg-purple-950 text-slate-700 dark:text-purple-300'}">
+                            <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+                            <span>${statusLabel}</span>
+                        </div>
+                    </div>
+
+                    <h3 class="font-extrabold text-lg mb-1">${pet.name}</h3>
+                    <p class="text-xs text-slate-500 mb-3">${pet.species} • ${pet.breed}</p>
+                    
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Nascita:</span>
+                            <strong class="text-slate-800 dark:text-slate-200">${formatDateIT(pet.dob)}</strong>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Prossima scadenza:</span>
+                            <strong class="text-pink-600 text-right truncate max-w-[150px]">${nextEventStr}</strong>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-indigo-200/50 dark:border-purple-950/50 flex justify-between items-center">
+                        <span class="text-[10px] text-slate-500 font-bold truncate max-w-[150px]">Chip: ${pet.microchip || 'N/D'}</span>
+                        <span class="text-xs text-pink-600 font-bold hover:underline whitespace-nowrap">Apri →</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- PICKER VARIANTI EMOTI/COLORE PER CANI E GATTI ---
+        function toggleEmojiColorPicker(event) {
+            event.stopPropagation();
+            const dropdown = document.getElementById('emoji-color-picker-dropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function hideEmojiColorPicker() {
+            const dropdown = document.getElementById('emoji-color-picker-dropdown');
+            if (dropdown) dropdown.classList.add('hidden');
+        }
+
+        function setupEmojiColorSelector(pet) {
+            const pickerBtn = document.getElementById('emoji-color-picker-btn');
+            const dropdown = document.getElementById('emoji-color-picker-dropdown');
+            
+            if (!pickerBtn || !dropdown) return;
+
+            const speciesLower = pet.species.toLowerCase();
+            const isDog = speciesLower === 'cane' || ['🐶', '🐕‍🦺', '🐕'].includes(pet.emoji);
+            const isCat = speciesLower === 'gatto' || ['🐱', '🐈‍⬛', '🐈'].includes(pet.emoji);
+
+            if (isDog || isCat) {
+                pickerBtn.classList.remove('hidden');
+                dropdown.innerHTML = '';
+
+                let options = [];
+                if (isDog) {
+                    options = [
+                        { emoji: '🐶', label: 'Pezzato' },
+                        { emoji: '🐕‍🦺', label: 'Nero' },
+                        { emoji: '🐕', label: 'Marrone' }
+                    ];
+                } else if (isCat) {
+                    options = [
+                        { emoji: '🐈', label: 'Rosso' },
+                        { emoji: '🐈‍⬛', label: 'Nero' },
+                        { emoji: '🐱', label: 'Bianco' }
+                    ];
+                }
+
+                options.forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = "p-2 hover:bg-pink-100 dark:hover:bg-purple-900 rounded-xl text-2xl transition-all hover:scale-110 flex flex-col items-center justify-center";
+                    btn.title = opt.label;
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        selectEmojiColor(pet.id, opt.emoji);
+                    };
+                    btn.innerHTML = `<span>${opt.emoji}</span><span class="text-[8px] text-slate-500 mt-0.5">${opt.label}</span>`;
+                    dropdown.appendChild(btn);
+                });
+            } else {
+                pickerBtn.classList.add('hidden');
+                dropdown.classList.add('hidden');
+            }
+        }
+
+        function selectEmojiColor(petId, newEmoji) {
+            const petIdx = state.pets.findIndex(p => p.id === petId);
+            if (petIdx !== -1) {
+                state.pets[petIdx].emoji = newEmoji;
+                saveLocalData();
+                showToast("Avatar e variante colore aggiornati! 🎨", "success");
+                renderPetDetails();
+                renderAllViews();
+            }
+            hideEmojiColorPicker();
+        }
+
+        // --- RENDER COMPONENT: PET DETAILS (TABS) ---
+        function renderPetDetails() {
+            const pet = state.pets.find(p => p.id === currentSelectedPetId);
+            if (!pet) return;
+
+            // Header Dettagli
+            document.getElementById('detail-pet-emoji').textContent = pet.emoji;
+            document.getElementById('detail-pet-name').textContent = pet.name;
+            document.getElementById('detail-pet-subtext').textContent = `${pet.species} • ${pet.breed}`;
+
+            // Configura il Picker colore specifico
+            setupEmojiColorSelector(pet);
+
+            // Tab info generali
+            document.getElementById('detail-sex').textContent = pet.sex;
+            document.getElementById('detail-dob').textContent = formatDateIT(pet.dob);
+            document.getElementById('detail-weight').textContent = `${pet.weight} kg`;
+            document.getElementById('detail-microchip').textContent = pet.microchip || 'N/D';
+            document.getElementById('detail-vet').textContent = pet.vet || 'N/D';
+            document.getElementById('detail-food').textContent = pet.food || 'N/D';
+            document.getElementById('detail-allergies').textContent = pet.allergies || 'Nessuna allergia nota';
+            document.getElementById('detail-pathologies').textContent = pet.pathologies || 'Nessuna patologia attiva';
+            document.getElementById('detail-meds').textContent = pet.meds || 'Nessun farmaco somministrato quotidianamente';
+            document.getElementById('detail-notes').textContent = pet.notes || 'Nessuna nota registrata.';
+
+            // Dynamic Age Calculation Injection
+            const ageText = calculateAge(pet.dob);
+            document.getElementById('detail-age').textContent = `Età: ${ageText}`;
+
+            // --- REAL BARCODE RENDERING ---
+            const barcodeContainer = document.getElementById('detail-barcode-container');
+            if (barcodeContainer) {
+                if (pet.microchip && pet.microchip.trim() !== '' && pet.microchip.toLowerCase() !== 'n/d') {
+                    barcodeContainer.innerHTML = generateBarcodeSVG(pet.microchip);
+                    barcodeContainer.className = "mt-2 p-2.5 bg-white rounded-xl border border-slate-200/80 flex items-center justify-center text-slate-900 shadow-sm max-w-sm mx-auto md:mx-0";
+                } else {
+                    barcodeContainer.innerHTML = `<span class="text-[10px] text-slate-500 italic">Inserisci un codice microchip numerico per abilitare il codice a barre.</span>`;
+                    barcodeContainer.className = "mt-2 p-2 bg-indigo-100/50 dark:bg-purple-950/20 rounded-xl border border-dashed border-indigo-200/40 text-center";
+                }
+            }
+
+            // --- TREATMENT HISTORY RENDER ---
+            const historyContainer = document.getElementById('detail-treatment-history');
+            if (historyContainer) {
+                historyContainer.innerHTML = '';
+                const completedEvents = state.events.filter(e => e.petId === pet.id && e.completed).sort((a, b) => new Date(b.date) - new Date(a.date));
+                if (completedEvents.length === 0) {
+                    historyContainer.innerHTML = `
+                        <div class="text-center py-6 text-slate-500">
+                            <span class="text-2xl block mb-1">🐾</span>
+                            <p class="text-xs italic">Nessun trattamento completato finora.</p>
+                        </div>
+                    `;
+                } else {
+                    completedEvents.forEach(evt => {
+                        const cat = categoriesData[evt.category] || categoriesData.note;
+                        const div = document.createElement('div');
+                        div.className = "p-3 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-purple-900/50 flex justify-between items-center gap-2 text-xs shadow-sm";
+                        div.innerHTML = `
+                            <div class="flex items-center space-x-2.5 min-w-0 flex-1">
+                                <span class="text-xl p-1.5 bg-slate-100 dark:bg-slate-800 rounded-xl">${cat.icon}</span>
+                                <div class="min-w-0">
+                                    <p class="font-extrabold truncate text-slate-800 dark:text-slate-100">${evt.title}</p>
+                                    <p class="text-[10px] text-slate-500">${formatDateIT(evt.date)} • ore ${evt.time}</p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[9px] bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-300 font-black flex-shrink-0">Eseguito</span>
+                        `;
+                        historyContainer.appendChild(div);
+                    });
+                }
+            }
+
+            // Riconfigura badge stato nell'intestazione
+            const petEvents = state.events.filter(e => e.petId === pet.id && !e.completed);
+            const badge = document.getElementById('detail-pet-status-badge');
+            if (petEvents.some(e => e.date < getTodayString())) {
+                badge.className = "px-2 py-0.5 rounded-full text-xs font-bold bg-red-500 text-white";
+                badge.textContent = "Urgente";
+            } else {
+                badge.className = "px-2 py-0.5 rounded-full text-xs font-bold bg-green-500 text-white";
+                badge.textContent = "Ottimo";
+            }
+
+            // Carica gli eventi associati
+            renderPetEventsTab();
+        }
+
+        function switchPetTab(tabId) {
+            activePetTab = tabId;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn py-3 px-5 font-bold text-xs sm:text-sm border-b-4 border-transparent text-slate-600 hover:text-pink-600 flex items-center gap-2 whitespace-nowrap";
+            });
+            document.getElementById(`tab-btn-${tabId}`).className = "tab-btn py-3 px-5 font-bold text-xs sm:text-sm border-b-4 border-pink-600 text-pink-600 flex items-center gap-2 whitespace-nowrap";
+
+            document.getElementById('pet-tab-general').classList.add('hidden');
+            document.getElementById('pet-tab-events').classList.add('hidden');
+
+            document.getElementById(`pet-tab-${tabId}`).classList.remove('hidden');
+        }
+
+        // --- RENDER EVENTS SUB-TAB ---
+        function renderPetEventsTab() {
+            const container = document.getElementById('pet-events-list');
+            container.innerHTML = '';
+
+            let filtered = state.events.filter(e => e.petId === currentSelectedPetId);
+            
+            if (eventFilterActive === 'upcoming') {
+                filtered = filtered.filter(e => !e.completed);
+            } else if (eventFilterActive === 'completed') {
+                filtered = filtered.filter(e => e.completed);
+            }
+
+            // Ordina
+            filtered.sort((a,b) => new Date(a.date) - new Date(b.date));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-500">
+                        Nessun appuntamento o trattamento pianificato in questa sezione.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(evt => {
+                const cat = categoriesData[evt.category] || categoriesData.note;
+                const isOverdue = evt.date < getTodayString() && !evt.completed;
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border flex flex-col md:flex-row justify-between items-start md:items-center gap-3 ${
+                    evt.completed ? 'bg-indigo-100/40 dark:bg-slate-900/40 opacity-75' : isOverdue ? 'bg-red-100/50 dark:bg-red-950/15 border-red-300' : 'bg-white dark:bg-slate-900 border-indigo-200'
+                }`;
+
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3 w-full md:w-auto min-w-0 flex-1">
+                        <span class="text-2xl p-2 rounded-xl bg-indigo-100 dark:bg-purple-950/60 flex-shrink-0">${cat.icon}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h4 class="font-bold text-sm truncate ${evt.completed ? 'line-through text-slate-500' : ''}">${evt.title}</h4>
+                                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold text-white ${cat.color} whitespace-nowrap">${cat.label}</span>
+                                ${evt.priority === 'high' ? '<span class="text-xs text-red-500 font-bold">⚠️ Alta</span>' : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 truncate">${formatDateIT(evt.date)} alle ore ${evt.time} • Presso: ${evt.location || 'N/D'} (${evt.vet || 'N/D'})</p>
+                            ${evt.description ? `<p class="text-xs italic text-slate-600 dark:text-slate-400 mt-1 whitespace-normal break-words">${evt.description}</p>` : ''}
+                        </div>
+                    </div>
+                    <!-- Allineamento fisso e protetto per i pulsanti a destra -->
+                    <div class="flex items-center space-x-1 w-full md:w-auto justify-end flex-wrap md:flex-nowrap gap-1 mt-2 md:mt-0 border-t md:border-t-0 pt-2 md:pt-0 border-slate-200 dark:border-purple-900/40">
+                        <button onclick="toggleEventCompletion('${evt.id}')" class="px-3 py-1.5 text-xs font-bold rounded-xl flex items-center justify-center gap-1 border whitespace-nowrap flex-1 md:flex-initial min-h-[36px] ${
+                            evt.completed ? 'bg-green-100 text-green-700 border-green-300' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        }">
+                            <i class="fa-solid ${evt.completed ? 'fa-check' : 'fa-circle-notch'}"></i>
+                            <span>${evt.completed ? 'Fatto' : 'Completa'}</span>
+                        </button>
+                        <button onclick="duplicateEvent('${evt.id}')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-500 min-h-[36px] min-w-[36px] flex items-center justify-center flex-shrink-0" title="Duplica"><i class="fa-solid fa-copy"></i></button>
+                        <button onclick="openEditEventModal('${evt.id}')" class="p-2 bg-slate-100 hover:bg-slate-200 rounded-xl text-slate-500 min-h-[36px] min-w-[36px] flex items-center justify-center flex-shrink-0" title="Modifica"><i class="fa-solid fa-pen"></i></button>
+                        <button onclick="deleteEvent('${evt.id}')" class="p-2 bg-slate-100 hover:bg-red-100 rounded-xl text-red-500 min-h-[36px] min-w-[36px] flex items-center justify-center flex-shrink-0" title="Elimina"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterPetEvents(type) {
+            eventFilterActive = type;
+            document.querySelectorAll('.event-filter-btn').forEach(btn => {
+                btn.className = "event-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-indigo-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex-1 sm:flex-none whitespace-normal break-words text-center";
+            });
+            event.currentTarget.className = "event-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-pink-600 text-white shadow-sm flex-1 sm:flex-none whitespace-normal break-words text-center";
+            renderPetEventsTab();
+        }
+
+        // --- RENDER COMPONENT: CALENDAR ---
+        function renderCalendar() {
+            const container = document.getElementById('calendar-days-grid');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const monthNames = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
+            document.getElementById('calendar-current-month').textContent = `${monthNames[currentCalendarDate.getMonth()]} ${currentCalendarDate.getFullYear()}`;
+
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+
+            const firstDayIndex = new Date(year, month, 1).getDay();
+            const lastDayDate = new Date(year, month + 1, 0).getDate();
+            const prevLastDayDate = new Date(year, month, 0).getDate();
+
+            // Render Giorni Mese Precedente
+            for (let i = firstDayIndex; i > 0; i--) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = "bg-indigo-100/40 dark:bg-slate-900/10 p-2 text-slate-400 dark:text-slate-700 min-h-[90px] text-xs pointer-events-none";
+                dayDiv.innerHTML = `<span>${prevLastDayDate - i + 1}</span>`;
+                container.appendChild(dayDiv);
+            }
+
+            // Render Giorni Mese Corrente
+            for (let day = 1; day <= lastDayDate; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const dayEvents = state.events.filter(e => e.date === dateStr);
+
+                const dayDiv = document.createElement('div');
+                dayDiv.className = "bg-white dark:bg-kawaii-cardDark p-2 border-r border-b border-indigo-200 dark:border-purple-950/50 min-h-[90px] text-xs flex flex-col justify-between hover:bg-pink-100/20 cursor-pointer text-slate-800 dark:text-slate-100";
+                dayDiv.onclick = () => openQuickAddEventOnDay(dateStr);
+
+                let dotsHtml = '';
+                dayEvents.forEach(evt => {
+                    const cat = categoriesData[evt.category] || categoriesData.note;
+                    dotsHtml += `
+                        <div class="mt-1 px-1 py-0.5 rounded text-[9px] ${cat.color} text-white font-bold truncate" title="${evt.title}">
+                            ${cat.icon} ${evt.title}
+                        </div>
+                    `;
+                });
+
+                dayDiv.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold ${getTodayString() === dateStr ? 'bg-pink-600 text-white rounded-full w-5 h-5 flex items-center justify-center shadow-sm' : ''}">${day}</span>
+                        <span class="text-[9px] opacity-40">+</span>
+                    </div>
+                    <div class="flex-1 overflow-y-auto max-h-[60px] scrollbar-thin">
+                        ${dotsHtml}
+                    </div>
+                `;
+                container.appendChild(dayDiv);
+            }
+        }
+
+        function prevCalendarMonth() {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextCalendarMonth() {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        function openQuickAddEventOnDay(dateStr) {
+            openAddEventModal();
+            document.getElementById('event-date').value = dateStr;
+        }
+
+        // --- GLOBAL SEARCH ENGINE ---
+        function handleGlobalSearch() {
+            const input = document.getElementById('global-search-input');
+            const dropdown = document.getElementById('search-results-dropdown');
+            const query = input.value.toLowerCase().trim();
+
+            if (!query) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            dropdown.innerHTML = '';
+            let results = [];
+
+            // Cerca Animali
+            state.pets.forEach(p => {
+                if (p.name.toLowerCase().includes(query) || p.breed.toLowerCase().includes(query)) {
+                    results.push({ type: 'pet', id: p.id, title: p.name, subtitle: `${p.emoji} Profilo Animale (${p.breed})` });
+                }
+            });
+
+            // Cerca Eventi
+            state.events.forEach(e => {
+                const pet = state.pets.find(p => p.id === e.petId);
+                if (e.title.toLowerCase().includes(query) || (e.description && e.description.toLowerCase().includes(query))) {
+                    results.push({ type: 'event', id: e.petId, title: e.title, subtitle: `📅 Visita/Trattamento per ${pet?.name || 'Pet'}` });
+                }
+            });
+
+            if (results.length === 0) {
+                dropdown.innerHTML = '<div class="p-3 text-slate-500 text-xs text-center">Nessun risultato trovato 😿</div>';
+            } else {
+                results.forEach(res => {
+                    const div = document.createElement('div');
+                    div.className = "p-2 hover:bg-indigo-100 dark:hover:bg-purple-950 rounded-xl cursor-pointer text-xs";
+                    div.onclick = () => {
+                        dropdown.classList.add('hidden');
+                        input.value = '';
+                        if (res.type === 'pet' || res.type === 'event') {
+                            changeView('pet-details', res.id);
+                            if (res.type === 'event') switchPetTab('events');
+                        }
+                    };
+                    div.innerHTML = `
+                        <strong class="block text-slate-800 dark:text-slate-100">${res.title}</strong>
+                        <span class="text-[10px] text-slate-500">${res.subtitle}</span>
+                    `;
+                    dropdown.appendChild(div);
+                });
+            }
+
+            dropdown.classList.remove('hidden');
+        }
+
+        // --- NOTIFICATIONS SYSTEM ---
+        function saveNotificationSettings() {
+            showToast("Impostazioni notifiche PWA salvate localmente!", "success");
+        }
+
+        function triggerLocalNotifyDemo() {
+            if (state.pets.length === 0) {
+                showToast("Registra prima un animale per simulare le notifiche!", "warning");
+                return;
+            }
+            const pet = state.pets[0];
+            const notificationMessages = [
+                `💊 Ricorda! Oggi spetta la compressa a ${pet.name}.`,
+                `🩺 La visita periodica per ${pet.name} è programmata tra 1 giorno.`,
+                `💉 Richiamo vaccinale per ${pet.name} previsto tra 3 giorni!`
+            ];
+            const randomMsg = notificationMessages[Math.floor(Math.random() * notificationMessages.length)];
+            showToast(randomMsg, "warning");
+        }
+
+        // --- BACKUP & EXPORT/IMPORT UTILITIES ---
+        function exportJSONBackup() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", "pawsome_life_backup.json");
+            dlAnchorElem.click();
+            showToast("Backup JSON scaricato correttamente 💾", "success");
+        }
+
+        function exportCSVData() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID,Nome,Specie,Razza,Data_Nascita,Microchip,Peso,Allergie\n";
+            state.pets.forEach(p => {
+                csvContent += `"${p.id}","${p.name}","${p.species}","${p.breed}","${p.dob}","${p.microchip}","${p.weight}","${p.allergies}"\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "animali_pawsome_life.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("Dati CSV esportati correttamente!", "success");
+        }
+
+        function importJSONBackup(evt) {
+            const file = evt.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported.pets && imported.events) {
+                        state = imported;
+                        saveLocalData();
+                        renderAllViews();
+                        showToast("Dati ripristinati con successo! 🐾", "success");
+                    } else {
+                        showToast("Formato file di backup non valido.", "danger");
+                    }
+                } catch (err) {
+                    showToast("Errore di caricamento file JSON.", "danger");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // --- CRUD ACTIONS: PETS ---
+        function openAddPetModal() {
+            document.getElementById('modal-pet-title').textContent = "🐾 Aggiungi Nuovo Cucciolo";
+            document.getElementById('form-pet').reset();
+            document.getElementById('pet-id').value = '';
+            document.getElementById('modal-pet').classList.remove('hidden');
+        }
+
+        function openEditPetForm() {
+            const pet = state.pets.find(p => p.id === currentSelectedPetId);
+            if (!pet) return;
+
+            document.getElementById('modal-pet-title').textContent = `✏️ Modifica Profilo ${pet.name}`;
+            document.getElementById('pet-id').value = pet.id;
+            document.getElementById('pet-name').value = pet.name;
+            document.getElementById('pet-emoji').value = pet.emoji;
+            document.getElementById('pet-species').value = pet.species;
+            document.getElementById('pet-breed').value = pet.breed;
+            document.getElementById('pet-sex').value = pet.sex;
+            document.getElementById('pet-dob').value = pet.dob;
+            document.getElementById('pet-weight').value = pet.weight;
+            document.getElementById('pet-microchip').value = pet.microchip;
+            document.getElementById('pet-vet').value = pet.vet;
+            document.getElementById('pet-allergies').value = pet.allergies;
+            document.getElementById('pet-pathologies').value = pet.pathologies;
+            document.getElementById('pet-food').value = pet.food;
+            document.getElementById('pet-notes').value = pet.notes;
+
+            document.getElementById('modal-pet').classList.remove('hidden');
+        }
+
+        function closePetModal() {
+            document.getElementById('modal-pet').classList.add('hidden');
+        }
+
+        function savePetForm(evt) {
+            evt.preventDefault();
+            const id = document.getElementById('pet-id').value;
+
+            const petData = {
+                id: id || 'pet-' + Date.now(),
+                name: document.getElementById('pet-name').value,
+                emoji: document.getElementById('pet-emoji').value,
+                species: document.getElementById('pet-species').value,
+                breed: document.getElementById('pet-breed').value,
+                sex: document.getElementById('pet-sex').value,
+                dob: document.getElementById('pet-dob').value,
+                weight: parseFloat(document.getElementById('pet-weight').value),
+                microchip: document.getElementById('pet-microchip').value,
+                vet: document.getElementById('pet-vet').value,
+                allergies: document.getElementById('pet-allergies').value,
+                pathologies: document.getElementById('pet-pathologies').value,
+                food: document.getElementById('pet-food').value,
+                notes: document.getElementById('pet-notes').value
+            };
+
+            if (id) {
+                const idx = state.pets.findIndex(p => p.id === id);
+                state.pets[idx] = petData;
+                showToast("Profilo aggiornato con successo!", "success");
+            } else {
+                if (state.pets.length >= 10) {
+                    showToast("Limite massimo di 10 animali raggiunto!", "warning");
+                    closePetModal();
+                    return;
+                }
+                state.pets.push(petData);
+                showToast(`Benvenuto in famiglia, ${petData.name}! 🎉`, "success");
+            }
+
+            saveLocalData();
+            closePetModal();
+            changeView('pets');
+        }
+
+        function deletePetCurrent() {
+            showCustomConfirm(
+                "Rimuovi Profilo",
+                "Sei sicuro di voler rimuovere definitivamente questo profilo animale e tutto il suo storico?",
+                () => {
+                    state.pets = state.pets.filter(p => p.id !== currentSelectedPetId);
+                    state.events = state.events.filter(e => e.petId !== currentSelectedPetId);
+                    saveLocalData();
+                    changeView('pets');
+                    showToast("Profilo rimosso permanentemente.", "info");
+                }
+            );
+        }
+
+        // --- CRUD ACTIONS: EVENTS ---
+        function openAddEventModal() {
+            document.getElementById('modal-event-title').textContent = "💉 Nuovo Trattamento / Visita";
+            document.getElementById('form-event').reset();
+            document.getElementById('event-id').value = '';
+
+            const dropdown = document.getElementById('event-pet-id');
+            dropdown.innerHTML = '';
+            state.pets.forEach(p => {
+                dropdown.innerHTML += `<option value="${p.id}">${p.emoji} ${p.name}</option>`;
+            });
+
+            if (currentSelectedPetId) {
+                dropdown.value = currentSelectedPetId;
+            }
+
+            document.getElementById('modal-event').classList.remove('hidden');
+        }
+
+        function openEditEventModal(evtId) {
+            const evt = state.events.find(e => e.id === evtId);
+            if (!evt) return;
+
+            document.getElementById('modal-event-title').textContent = "✏️ Modifica Appuntamento";
+            document.getElementById('event-id').value = evt.id;
+
+            const dropdown = document.getElementById('event-pet-id');
+            dropdown.innerHTML = '';
+            state.pets.forEach(p => {
+                dropdown.innerHTML += `<option value="${p.id}">${p.emoji} ${p.name}</option>`;
+            });
+            dropdown.value = evt.petId;
+
+            document.getElementById('event-title').value = evt.title;
+            document.getElementById('event-category').value = evt.category;
+            document.getElementById('event-date').value = evt.date;
+            document.getElementById('event-time').value = evt.time;
+            document.getElementById('event-location').value = evt.location;
+            document.getElementById('event-vet').value = evt.vet;
+            document.getElementById('event-recurrence').value = evt.recurrence;
+            document.getElementById('event-priority').value = evt.priority;
+            document.getElementById('event-description').value = evt.description;
+
+            document.getElementById('modal-event').classList.remove('hidden');
+        }
+
+        function closeEventModal() {
+            document.getElementById('modal-event').classList.add('hidden');
+        }
+
+        function saveEventForm(evt) {
+            evt.preventDefault();
+            const id = document.getElementById('event-id').value;
+
+            const eventData = {
+                id: id || 'evt-' + Date.now(),
+                petId: document.getElementById('event-pet-id').value,
+                title: document.getElementById('event-title').value,
+                category: document.getElementById('event-category').value,
+                date: document.getElementById('event-date').value,
+                time: document.getElementById('event-time').value,
+                location: document.getElementById('event-location').value,
+                vet: document.getElementById('event-vet').value,
+                recurrence: document.getElementById('event-recurrence').value,
+                priority: document.getElementById('event-priority').value,
+                completed: id ? state.events.find(e => e.id === id).completed : false,
+                description: document.getElementById('event-description').value
+            };
+
+            if (id) {
+                const idx = state.events.findIndex(e => e.id === id);
+                state.events[idx] = eventData;
+                
+                // Pulisci vecchie ricorrenze prima di rigenerare
+                state.events = state.events.filter(e => e.parentId !== id);
+                showToast("Appuntamento clinico aggiornato.", "success");
+            } else {
+                state.events.push(eventData);
+                showToast("Nuovo trattamento aggiunto in agenda! 📅", "success");
+            }
+
+            // Generazione automatica di eventi futuri nel calendario
+            if (eventData.recurrence !== 'none') {
+                const futureEvents = generateFutureEvents(eventData);
+                if (futureEvents.length > 0) {
+                    state.events.push(...futureEvents);
+                    showToast(`Pianificate ${futureEvents.length} scadenze future sul calendario! 📅`, "info");
+                }
+            }
+
+            saveLocalData();
+            closeEventModal();
+            renderAllViews();
+        }
+
+        function toggleEventCompletion(evtId) {
+            const idx = state.events.findIndex(e => e.id === evtId);
+            if (idx !== -1) {
+                state.events[idx].completed = !state.events[idx].completed;
+                saveLocalData();
+                renderAllViews();
+                
+                // Forza anche il refresh dinamico della scheda dell'animale attivo se siamo lì
+                if (currentActiveView === 'pet-details' && currentSelectedPetId) {
+                    renderPetDetails();
+                }
+
+                const pet = state.pets.find(p => p.id === state.events[idx].petId);
+                showToast(state.events[idx].completed ? `Trattamento completato con successo per ${pet?.name}! 🎉` : "Trattamento ripristinato.", "success");
+            }
+        }
+
+        function duplicateEvent(evtId) {
+            const original = state.events.find(e => e.id === evtId);
+            if (!original) return;
+
+            const clone = {...original, id: 'evt-' + Date.now(), completed: false};
+            state.events.push(clone);
+            saveLocalData();
+            renderAllViews();
+            showToast("Evento duplicato con successo!", "success");
+        }
+
+        function deleteEvent(evtId) {
+            showCustomConfirm(
+                "Elimina Appuntamento",
+                "Vuoi eliminare definitivamente questo evento e tutte le sue ricorrenze collegate?",
+                () => {
+                    state.events = state.events.filter(e => e.id !== evtId && e.parentId !== evtId);
+                    saveLocalData();
+                    renderAllViews();
+                    if (currentActiveView === 'pet-details' && currentSelectedPetId) {
+                        renderPetDetails();
+                    }
+                    showToast("Appuntamento e ricorrenze rimosse.", "info");
+                }
+            );
+        }
+
+        // --- HELPERS & UTILITIES ---
+        function getTodayString() {
+            const today = new Date();
+            return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatDateIT(dateStr) {
+            if (!dateStr) return 'N/D';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function isThisWeek(date) {
+            const todayObj = new Date();
+            const todayNum = todayObj.getDay();
+            const monday = new Date(todayObj.setDate(todayObj.getDate() - todayNum + (todayNum === 0 ? -6 : 1)));
+            const sunday = new Date(todayObj.setDate(monday.getDate() + 6));
+            return date >= monday && date <= sunday;
+        }
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            let bg = 'bg-indigo-100 border-indigo-200 dark:bg-slate-900';
+            let emoji = '🐾';
+            if (type === 'success') { bg = 'bg-green-600 text-white'; emoji = '💖'; }
+            if (type === 'warning') { bg = 'bg-amber-500 text-slate-900'; emoji = '🔔'; }
+            if (type === 'info') { bg = 'bg-blue-600 text-white'; emoji = '💡'; }
+            if (type === 'danger') { bg = 'bg-red-600 text-white'; emoji = '🚨'; }
+
+            toast.className = `p-4 rounded-2xl shadow-xl flex items-center space-x-3 text-xs font-extrabold max-w-sm pointer-events-auto transition-all animate-bounce-subtle ${bg}`;
+            toast.innerHTML = `
+                <span class="text-xl flex-shrink-0">${emoji}</span>
+                <span class="flex-1">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
